@@ -1,4 +1,3 @@
-# FUTURE_CS_01
 Vulnerability Assessment Report – Identifying web application security issues using Nmap, OWASP ZAP, and Browser DevTools.
 🔐 Vulnerability Assessment Report – Task 1
 📌 Internship Details
@@ -25,8 +24,7 @@ OWASP ZAP (Passive Scan) – Vulnerability identification
 Browser DevTools – Inspect headers, cookies, client-side issues
 Canva – Report design
 🌐 Target Application
-Target URL: (Example: https://juice-shop.herokuapp.com
-)
+Target URL: https://juice-shop.herokuapp.com
 A deliberately vulnerable web application was used for testing.
 🔍 Methodology
 Reconnaissance using Nmap
@@ -35,24 +33,20 @@ Manual inspection using Browser DevTools
 Identification of vulnerabilities
 Risk classification
 Documentation of findings
-⚠️ Key Findings
-1. Missing Security Headers
-Risk Level: Medium
-Description: Important headers like CSP, X-Frame-Options are missing
-Impact: Increased risk of XSS and clickjacking
-Fix: Implement proper security headers
-2. Information Disclosure
-Risk Level: Low
-Description: Server reveals technology stack
-Impact: Helps attackers plan targeted attacks
-Fix: Disable unnecessary headers
-3. Open Ports Detected
-Risk Level: Medium
-Description: Multiple services exposed
-Impact: Attack surface increases
-Fix: Close unused ports
+⚠️ Key Findings (OWASP ZAP 2.17.0 passive scan, 25 March 2026)
 
-(You can add your actual findings here)
+No High-risk alerts. Medium-risk alerts:
+
+| Finding | Fix |
+| --- | --- |
+| Content Security Policy header not set | Set a Content-Security-Policy header |
+| Cross-domain (CORS) misconfiguration | Allow only trusted origins, not `*` |
+| Missing anti-clickjacking header | Set X-Frame-Options or CSP frame-ancestors |
+| Session ID in URL rewrite | Keep session IDs in secure cookies |
+
+Low-risk alerts: private IP disclosure, server version leak, missing HSTS, Unix timestamp disclosure, missing X-Content-Type-Options.
+
+See the report for affected sites. Some alerts came from a browser-related third-party site, not Juice Shop.
 
 📊 Risk Classification
 Risk Level	Description
@@ -71,7 +65,7 @@ Use HTTPS and secure configurations
 📜 Documentation (this README)
 📸 Screenshots
 
-(Add screenshots of Nmap, ZAP results, DevTools here)
+Nmap, ZAP and DevTools screenshots are in the `screenshots` folder.
 
 🚀 Learning Outcomes
 Practical experience in vulnerability assessment
